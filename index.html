@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo</title>
+  <link rel="stylesheet" href="/static/css/styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <h1>Todo List</h1>
+      <div class="pills">
+        <span class="pill">Manage your work</span>
+        <span class="pill">todo</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <input id="title" class="input" placeholder="Add a task..." />
+        <select id="priority" class="select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input type="datetime-local" id="todoTime">
+        <button class="btn primary" onclick="addTodo()">Add</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <label>Filter:</label>
+        <select id="filter" class="select" onchange="render()">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+          <option value="high">High Priority</option>
+        </select>
+      </div>
+      <ul id="list" class="todo-list"></ul>
+      <div id="empty" class="empty">No tasks yet. Add your first task above.</div>
+    </section>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
